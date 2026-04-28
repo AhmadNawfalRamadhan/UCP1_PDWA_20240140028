@@ -3,15 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css" integrity="sha384-r4NyP46KrjDleawBgD5tp8Y7UzmLA05oM1iAEQ17CSuDqnUK2+k9luXQOfXJCJ4I" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
     <title>Tech Community</title>
 </head>
+
+<style>
+
+.container-box {
+    max-width: 600px;
+    margin: auto;
+    margin-top: 40px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+
+.input-custom {
+    width: 80%;
+    padding: 8px;
+    border: 2px solid #1c2a3a;
+    border-radius: 6px;
+    background: #f4f4f4;
+}
+
+
+select.input-custom {
+    cursor: pointer;
+}
+
+
+.btn-custom {
+    display: inline-block;
+    margin: 10px;
+    padding: 8px 15px;
+    background-color: #f2c200;
+    color: #1c2a3a;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-custom:hover {
+    background-color: #d4a800;
+    transform: scale(1.05);
+}
+
+
+.list-custom {
+    list-style: none;
+    padding: 0;
+}
+
+.list-custom li {
+    background: #f4f4f4;
+    margin: 5px 0;
+    padding: 8px;
+    border-left: 5px solid #f2c200;
+    border-radius: 5px;
+}
+</style>
 <body>
+    <div class="container-box">
     <h1>Tech Community</h1>
-    <p>masukkan nama</p><input name="nama">
-    <p>masukkan email</p><input name="email">
-    <p></p>
-    <a href="index.html" >Home</a> 
-    <a href="gallery.html" >multimedia</a> 
+
+    <form id="formAnggota">
+        <p><input id="nama" name="nama" placeholder="Nama Anggota"></p>
+        <p><input id="email" name="email" placeholder="Email Anggota"></p>
+
+        <p>
+            <label for="minat">Pilih Bidang Yang diminati:</label><br>
+            <select name="minat" id="minat">
+                <option value="Web Development">Web Development</option>
+                <option value="Cyber Security">Cyber Security</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+            </select>
+        </p>
+
+        <button type="submit" class="btn-custom">Submit</button>
+    </form>
+
+    <a href="index.html" class="btn-custom">Home</a>
+
+    <h3>Hasil Input:</h3>
+    <ul id="hasil"></ul>
+    </div>
+    <script>
+        let dataAnggota = [];
+
+        document.getElementById("formAnggota").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let nama = document.getElementById("nama").value;
+            let email = document.getElementById("email").value;
+            let minat = document.getElementById("minat").value;
+
+            let anggota = { nama, email, minat };
+            dataAnggota.push(anggota);
+
+            alert("Data berhasil ditambahkan!");
+
+            let hasil = document.getElementById("hasil");
+            let item = document.createElement("li");
+            item.innerHTML = nama + " | " + email + " | " + minat;
+            hasil.appendChild(item);
+
+            document.getElementById("formAnggota").reset();
+
+            console.log(dataAnggota);
+        });
+    </script>
+
 </body>
 </html>

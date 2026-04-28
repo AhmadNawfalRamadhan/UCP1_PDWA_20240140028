@@ -4,19 +4,110 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css" integrity="sha384-r4NyP46KrjDleawBgD5tp8Y7UzmLA05oM1iAEQ17CSuDqnUK2+k9luXQOfXJCJ4I" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
     <title>Tech Community</title>
 </head>
+<style>
+  
+.media-box {
+    display: inline-block;
+    padding: 10px;
+    border: 4px solid #1c2a3a;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ffffff, #dfe3e8);
+    box-shadow: 
+        0 0 10px rgba(0,0,0,0.2),
+        inset 0 0 5px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+
+.media-box::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 40px;
+    height: 4px;
+    background: #f2c200;
+}
+
+.media-box::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    width: 40px;
+    height: 4px;
+    background: #f2c200;
+}
+
+
+.media-box img,
+.media-box video {
+    border-radius: 8px;
+}
+
+
+audio {
+    width: 300px;
+    border-radius: 8px;
+    background: #1c2a3a;
+    padding: 5px;
+}
+
+
+.media-box:hover {
+    transform: scale(1.03);
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(242, 194, 0, 0.5);
+}
+</style>
+    /* Container */
 <body>
+    <div class="container-box">
     <h1>Tech Community</h1>
-    <img src="multimedia/contoh image.jpg">
+     
+    <div class="media-box">
+    <img id="gambar" src="multimedia/contoh image.jpg" width="300">
+    </div>
+    <br>
+    <button onclick="gantiGambar()" class="btn-custom">Ganti Gambar</button>
     <p></p>
-    <video src="multimedia/contoh video.mp4" controls>
-    </video>
+
+    <div class="media-box">
+    <video src="multimedia/video.mp4" controls width="400"></video>
+    </div>
     <p></p>
-    <audio src="multimedia/contoh audio.wav" controls>
-    </audio>
+
+    <div class="media-box">
+    <audio id="audio" src="multimedia/audio.mp3" controls></audio>
+    </div>
+    <br>
+  
     <p></p>
-    <a href="index.html" >Home</a> 
-    <a href="form.html" >form</a> 
+
+    <button onclick="info()" class="btn-custom">Info</button>
+    <p></p>
+    <a href="index.html" class="btn-custom">Home</a> 
+    </div>
+    <script>
+
+            let gambarList = [
+        "multimedia/contoh image.jpg",
+        "multimedia/contoh image2.jpg"
+        ];
+
+        let index = 0;
+
+         function gantiGambar() {
+        index = (index + 1) % gambarList.length;
+        document.getElementById("gambar").src = gambarList[index];
+        }
+
+        function info() {
+            alert("Ini halaman multimedia (gambar, video, audio).");
+        }
+    </script>
 </body>
 </html>
